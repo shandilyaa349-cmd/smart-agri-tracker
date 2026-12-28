@@ -1,0 +1,351 @@
+rules_version = '2';
+
+// Assumed Data Model (Farmer-to-World Live Starter Tier):
+// - users/{userId}: PII-free profile (uid, displayName, role, orgName?, countryCode?, createdAt, updatedAt).
+// - users_private/{userId}: Owner-only PII (uid, email, phone?, preferredLang?, createdAt, updatedAt).
+// - lots/{lotId}: Crop availability lots (ownerId, ownerName?, cropName, variety?, categorySlug, grade,
+//     quantityAvailable, unit, pricePerUnit, currencyCode, originCountry, originRegion?, harvestDate?,
+//     packaging?, isPublic, status, createdAt, updatedAt).
+// - rfqs/{rfqId}: Buyer purchase requirements (ownerId, ownerName?, cropName, categorySlug, gradeRequired,
+//     quantity, unit, targetPrice?, currencyCode?, destinationCountry, description?, isPublic, status,
+//     createdAt, updatedAt).
+// - quotes/{quoteId}: Seller quotes against an open public RFQ (ownerId, rfqId, rfqOwnerId, quantity, unit,
+//     unitPrice, currencyCode, notes?, status, createdAt, updatedAt). No escrow or payment custody.
+// - reports/{reportId}: UGC safety reports (reporterId, targetType, targetId, reason, details?, status, createdAt).
+//
+// Access Matrix:
+// - users/{userId}: get: authenticated; list: admin only; create: owner (role in ['farmer','buyer','fpo_member']);
+//     update: owner (uid, role, createdAt immutable); delete: owner or admin.
+// - users_private/{userId}: get/create/update/delete: owner only (or admin for get/delete); list: denied.
+//     email must match verified auth token email on create and is immutable on update.
+// - lots/{lotId}: get/list: authenticated && (isPublic == true || ownerId == uid || isAdmin());
+//     create: authenticated && ownerId == uid (ownerName matches /users/{uid}.displayName if present);
+//     update/delete: owner or admin (ownerId, ownerName, createdAt immutable).
+//     Visibility coupling: !isPublic || status in ['published', 'reserved'].
+// - rfqs/{rfqId}: get/list: authenticated && (isPublic == true || ownerId == uid || isAdmin());
+//     create: authenticated && ownerId == uid (ownerName matches /users/{uid}.displayName if present);
+//     update/delete: owner or admin (ownerId, ownerName, createdAt immutable).
+//     Visibility coupling: !isPublic || status == 'open'.
+// - quotes/{quoteId}: get/list: authenticated && (ownerId == uid || rfqOwnerId == uid || isAdmin());
+//     create: authenticated && ownerId == uid && rfq exists && rfq.isPublic == true && rfq.status == 'open'
+//       && rfq.ownerId == rfqOwnerId && rfqOwnerId != uid && status == 'submitted';
+//     update: seller (ownerId) may revise quantity/unitPrice/notes/status in ['submitted','withdrawn'] or
+//       buyer (rfqOwnerId) may update status in ['accepted','rejected'] only (immutable ids/createdAt);
+//     delete: seller only while status in ['submitted','withdrawn'], or admin.
+// - reports/{reportId}: get/list: reporterId == uid || isAdmin();
+//     create: authenticated && reporterId == uid && status == 'open';
+//     update/delete: admin only (immutable reporter/target/reason/details/createdAt).
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isAuthenticated()
+        && request.auth.token.email == 'f62439921@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isOptionalString(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isValidEmail(email) {
+      return email is string
+        && email.size() >= 3
+        && email.size() <= 254
+        && email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+[.][a-zA-Z]{2,}$");
+    }
+
+    function isValidDocId(id) {
+      return id is string && id.matches("^[A-Za-z0-9_-]{1,128}$");
+    }
+
+    function isServerCreatedAt() {
+      return request.resource.data.createdAt == request.time;
+    }
+
+    function isServerUpdatedAt() {
+      return request.resource.data.updatedAt == request.time;
+    }
+
+    function isValidUnit(unit) {
+      return unit in ['kg', 'mt', 'crate', 'box'];
+    }
+
+    function isValidCurrency(code) {
+      return code is string && code.size() == 3 && code.matches("^[A-Z]{3}$");
+    }
+
+    function isValidCountry(code) {
+      return code is string && code.size() == 2 && code.matches("^[A-Z]{2}$");
+    }
+
+    function matchesOwnerDisplayName(data) {
+      return !('ownerName' in data)
+        || (exists(/databases/$(database)/documents/users/$(request.auth.uid))
+          && data.ownerName == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.displayName);
+    }
+
+    function isOpenPublicRfqForQuote(rfqId, rfqOwnerId) {
+      return isValidDocId(rfqId)
+        && exists(/databases/$(database)/documents/rfqs/$(rfqId))
+        && get(/databases/$(database)/documents/rfqs/$(rfqId)).data.ownerId == rfqOwnerId
+        && get(/databases/$(database)/documents/rfqs/$(rfqId)).data.isPublic == true
+        && get(/databases/$(database)/documents/rfqs/$(rfqId)).data.status == 'open';
+    }
+
+    function isValidUserPublic(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'role', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'orgName', 'countryCode', 'role', 'createdAt', 'updatedAt'])
+        && isValidString(data.uid, 1, 128)
+        && isValidString(data.displayName, 1, 100)
+        && data.role in ['farmer', 'buyer', 'fpo_member']
+        && isOptionalString(data, 'orgName', 120)
+        && (!('countryCode' in data) || isValidCountry(data.countryCode))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserPrivate(data) {
+      return data.keys().hasAll(['uid', 'email', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'phone', 'preferredLang', 'createdAt', 'updatedAt'])
+        && isValidString(data.uid, 1, 128)
+        && isValidEmail(data.email)
+        && isOptionalString(data, 'phone', 32)
+        && (!('preferredLang' in data) || data.preferredLang in ['en', 'hi', 'mr', 'ar'])
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCropLot(data) {
+      return data.keys().hasAll([
+          'ownerId', 'cropName', 'categorySlug', 'grade',
+          'quantityAvailable', 'unit', 'pricePerUnit', 'currencyCode',
+          'originCountry', 'isPublic', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'ownerName', 'cropName', 'variety', 'categorySlug', 'grade',
+          'quantityAvailable', 'unit', 'pricePerUnit', 'currencyCode',
+          'originCountry', 'originRegion', 'harvestDate', 'packaging',
+          'isPublic', 'status', 'createdAt', 'updatedAt'
+        ])
+        && isValidString(data.ownerId, 1, 128)
+        && isOptionalString(data, 'ownerName', 100)
+        && isValidString(data.cropName, 2, 120)
+        && isOptionalString(data, 'variety', 80)
+        && data.categorySlug in ['fresh-fruits', 'vegetables', 'grains-rice', 'pulses', 'spices', 'oilseeds', 'nuts', 'seeds', 'other']
+        && isValidString(data.grade, 1, 40)
+        && data.quantityAvailable is number && data.quantityAvailable > 0 && data.quantityAvailable <= 1000000
+        && isValidUnit(data.unit)
+        && data.pricePerUnit is number && data.pricePerUnit >= 0 && data.pricePerUnit <= 100000000
+        && isValidCurrency(data.currencyCode)
+        && isValidCountry(data.originCountry)
+        && isOptionalString(data, 'originRegion', 100)
+        && isOptionalString(data, 'harvestDate', 20)
+        && isOptionalString(data, 'packaging', 120)
+        && data.isPublic is bool
+        && data.status in ['draft', 'published', 'reserved', 'archived']
+        && (!data.isPublic || data.status in ['published', 'reserved'])
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBuyerRfq(data) {
+      return data.keys().hasAll([
+          'ownerId', 'cropName', 'categorySlug', 'gradeRequired',
+          'quantity', 'unit', 'destinationCountry', 'isPublic',
+          'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'ownerName', 'cropName', 'categorySlug', 'gradeRequired',
+          'quantity', 'unit', 'targetPrice', 'currencyCode',
+          'destinationCountry', 'description', 'isPublic',
+          'status', 'createdAt', 'updatedAt'
+        ])
+        && isValidString(data.ownerId, 1, 128)
+        && isOptionalString(data, 'ownerName', 100)
+        && isValidString(data.cropName, 2, 120)
+        && data.categorySlug in ['fresh-fruits', 'vegetables', 'grains-rice', 'pulses', 'spices', 'oilseeds', 'nuts', 'seeds', 'other']
+        && isValidString(data.gradeRequired, 1, 40)
+        && data.quantity is number && data.quantity > 0 && data.quantity <= 1000000
+        && isValidUnit(data.unit)
+        && (!('targetPrice' in data) || (data.targetPrice is number && data.targetPrice >= 0 && data.targetPrice <= 100000000))
+        && (!('currencyCode' in data) || isValidCurrency(data.currencyCode))
+        && isValidCountry(data.destinationCountry)
+        && isOptionalString(data, 'description', 1000)
+        && data.isPublic is bool
+        && data.status in ['draft', 'open', 'closed']
+        && (!data.isPublic || data.status == 'open')
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidQuote(data) {
+      return data.keys().hasAll([
+          'ownerId', 'rfqId', 'rfqOwnerId', 'quantity', 'unit',
+          'unitPrice', 'currencyCode', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'rfqId', 'rfqOwnerId', 'quantity', 'unit',
+          'unitPrice', 'currencyCode', 'notes', 'status', 'createdAt', 'updatedAt'
+        ])
+        && isValidString(data.ownerId, 1, 128)
+        && isValidDocId(data.rfqId)
+        && isValidString(data.rfqOwnerId, 1, 128)
+        && data.quantity is number && data.quantity > 0 && data.quantity <= 1000000
+        && isValidUnit(data.unit)
+        && data.unitPrice is number && data.unitPrice > 0 && data.unitPrice <= 100000000
+        && isValidCurrency(data.currencyCode)
+        && isOptionalString(data, 'notes', 1000)
+        && data.status in ['submitted', 'withdrawn', 'accepted', 'rejected']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidReport(data) {
+      return data.keys().hasAll(['reporterId', 'targetType', 'targetId', 'reason', 'status', 'createdAt'])
+        && data.keys().hasOnly(['reporterId', 'targetType', 'targetId', 'reason', 'details', 'status', 'createdAt'])
+        && isValidString(data.reporterId, 1, 128)
+        && data.targetType in ['lot', 'rfq', 'quote', 'user']
+        && isValidString(data.targetId, 1, 128)
+        && data.reason in ['spam', 'fraud', 'misleading_claim', 'inappropriate', 'harassment', 'other']
+        && isOptionalString(data, 'details', 1000)
+        && data.status in ['open', 'reviewed', 'resolved', 'dismissed']
+        && data.createdAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isAuthenticated();
+      allow list: if isAdmin();
+      allow create: if isOwner(userId)
+        && request.resource.data.uid == userId
+        && request.resource.data.uid == request.auth.uid
+        && isServerCreatedAt()
+        && isServerUpdatedAt()
+        && isValidUserPublic(request.resource.data);
+      allow update: if isOwner(userId)
+        && isValidUserPublic(request.resource.data)
+        && isServerUpdatedAt()
+        && areImmutableFieldsUnchanged(['uid', 'role', 'createdAt']);
+      allow delete: if isOwner(userId) || isAdmin();
+    }
+
+    match /users_private/{userId} {
+      allow get: if isOwner(userId) || isAdmin();
+      allow list: if false;
+      allow create: if isOwner(userId)
+        && request.resource.data.uid == userId
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.email == request.auth.token.email
+        && request.auth.token.email_verified == true
+        && isServerCreatedAt()
+        && isServerUpdatedAt()
+        && isValidUserPrivate(request.resource.data);
+      allow update: if isOwner(userId)
+        && isValidUserPrivate(request.resource.data)
+        && isServerUpdatedAt()
+        && areImmutableFieldsUnchanged(['uid', 'email', 'createdAt']);
+      allow delete: if isOwner(userId) || isAdmin();
+    }
+
+    match /lots/{lotId} {
+      allow get, list: if isAuthenticated()
+        && (resource.data.isPublic == true || resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isAuthenticated()
+        && request.resource.data.ownerId == request.auth.uid
+        && matchesOwnerDisplayName(request.resource.data)
+        && isServerCreatedAt()
+        && isServerUpdatedAt()
+        && isValidCropLot(request.resource.data);
+      allow update: if isAuthenticated()
+        && (resource.data.ownerId == request.auth.uid || isAdmin())
+        && isValidCropLot(request.resource.data)
+        && isServerUpdatedAt()
+        && areImmutableFieldsUnchanged(['ownerId', 'ownerName', 'createdAt']);
+      allow delete: if isAuthenticated()
+        && (resource.data.ownerId == request.auth.uid || isAdmin());
+    }
+
+    match /rfqs/{rfqId} {
+      allow get, list: if isAuthenticated()
+        && (resource.data.isPublic == true || resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isAuthenticated()
+        && request.resource.data.ownerId == request.auth.uid
+        && matchesOwnerDisplayName(request.resource.data)
+        && isServerCreatedAt()
+        && isServerUpdatedAt()
+        && isValidBuyerRfq(request.resource.data);
+      allow update: if isAuthenticated()
+        && (resource.data.ownerId == request.auth.uid || isAdmin())
+        && isValidBuyerRfq(request.resource.data)
+        && isServerUpdatedAt()
+        && areImmutableFieldsUnchanged(['ownerId', 'ownerName', 'createdAt']);
+      allow delete: if isAuthenticated()
+        && (resource.data.ownerId == request.auth.uid || isAdmin());
+    }
+
+    match /quotes/{quoteId} {
+      allow get, list: if isAuthenticated()
+        && (resource.data.ownerId == request.auth.uid || resource.data.rfqOwnerId == request.auth.uid || isAdmin());
+      allow create: if isAuthenticated()
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.status == 'submitted'
+        && request.resource.data.rfqOwnerId != request.auth.uid
+        && isOpenPublicRfqForQuote(request.resource.data.rfqId, request.resource.data.rfqOwnerId)
+        && isServerCreatedAt()
+        && isServerUpdatedAt()
+        && isValidQuote(request.resource.data);
+      allow update: if isAuthenticated()
+        && isValidQuote(request.resource.data)
+        && isServerUpdatedAt()
+        && areImmutableFieldsUnchanged(['ownerId', 'rfqId', 'rfqOwnerId', 'createdAt'])
+        && (
+          (resource.data.ownerId == request.auth.uid
+            && resource.data.status == 'submitted'
+            && request.resource.data.status in ['submitted', 'withdrawn'])
+          || (resource.data.rfqOwnerId == request.auth.uid
+            && resource.data.status == 'submitted'
+            && request.resource.data.status in ['accepted', 'rejected']
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt']))
+          || isAdmin()
+        );
+      allow delete: if isAdmin()
+        || (isAuthenticated()
+          && resource.data.ownerId == request.auth.uid
+          && resource.data.status in ['submitted', 'withdrawn']);
+    }
+
+    match /reports/{reportId} {
+      allow get, list: if isAuthenticated()
+        && (resource.data.reporterId == request.auth.uid || isAdmin());
+      allow create: if isAuthenticated()
+        && request.resource.data.reporterId == request.auth.uid
+        && request.resource.data.status == 'open'
+        && isServerCreatedAt()
+        && isValidReport(request.resource.data);
+      allow update: if isAdmin()
+        && isValidReport(request.resource.data)
+        && areImmutableFieldsUnchanged(['reporterId', 'targetType', 'targetId', 'reason', 'details', 'createdAt']);
+      allow delete: if isAdmin();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

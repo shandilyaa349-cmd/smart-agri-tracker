@@ -1,0 +1,11 @@
+{
+  "apiKey": "AIzaSyBP0DPGUVOPCbdSmbaqyw_gtvir3qUICtY",
+  "appId": "1:1086520314916:web:d04b3f6f83e27b417edcb1",
+  "authDomain": "instant-portal-c4flp.firebaseapp.com",
+  "messagingSenderId": "1086520314916",
+  "projectId": "instant-portal-c4flp",
+  "projectNumber": "1086520314916",
+  "storageBucket": "instant-portal-c4flp.firebasestorage.app",
+  "version": "2",
+  "firestoreDatabaseId": "farmer-to-world-db"
+}

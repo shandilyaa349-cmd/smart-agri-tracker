@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Farmer-to-World Adaptive Icon Foreground (66% safe center zone)</title>
+  <!-- Safe 66% center zone is roughly 676x676 centered at (512,512) => [174..850].
+       Scaled mark sits at ~580x580 (~57% of canvas), giving generous margin for circular/squircle/teardrop masks. -->
+  <g transform="translate(512,512) scale(1.40) translate(-256,-256)">
+    <circle cx="256" cy="256" r="194" fill="none" stroke="#F5F7F2" stroke-width="26"/>
+    <g fill="none" stroke="#F5F7F2" stroke-width="18" stroke-linecap="round">
+      <path d="M168 92 C122 186, 122 326, 168 420" opacity="0.32"/>
+      <path d="M344 92 C390 186, 390 326, 344 420" opacity="0.32"/>
+      <path d="M84 316 Q256 268 428 316" stroke="#D5A03A" stroke-width="21"/>
+      <path d="M98 188 Q256 232 414 188" opacity="0.24"/>
+    </g>
+    <path d="M256 416 C256 346, 256 292, 256 218" fill="none" stroke="#F5F7F2" stroke-width="26" stroke-linecap="round"/>
+    <path d="M250 326 C180 322, 128 272, 128 198 C196 196, 246 244, 252 314 Z" fill="#F5F7F2"/>
+    <path d="M262 326 C332 322, 384 272, 384 198 C316 196, 266 244, 260 314 Z" fill="#F5F7F2"/>
+    <path d="M256 108 C294 148, 304 196, 256 238 C208 196, 218 148, 256 108 Z" fill="#D5A03A"/>
+    <path d="M244 306 C214 272, 184 244, 158 224" fill="none" stroke="#135B45" stroke-width="10" stroke-linecap="round"/>
+    <path d="M268 306 C298 272, 328 244, 354 224" fill="none" stroke="#135B45" stroke-width="10" stroke-linecap="round"/>
+    <path d="M256 220 L256 146" fill="none" stroke="#135B45" stroke-width="9" stroke-linecap="round" opacity="0.72"/>
+  </g>
+</svg>

@@ -1,0 +1,1 @@
+"""Participant-isolated messaging module."""

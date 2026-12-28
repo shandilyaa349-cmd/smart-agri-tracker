@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Farmer-to-World Adaptive Icon Background</title>
+  <defs>
+    <radialGradient id="bgGlow" cx="35%" cy="22%" r="85%">
+      <stop offset="0%" stop-color="#1B7559"/>
+      <stop offset="55%" stop-color="#135B45"/>
+      <stop offset="100%" stop-color="#0D3E2F"/>
+    </radialGradient>
+    <linearGradient id="fieldSweep" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D5A03A" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#D5A03A" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bgGlow)"/>
+  <!-- Subtle architectural horizon arcs — organic texture without clutter -->
+  <circle cx="512" cy="1160" r="640" fill="none" stroke="#F5F7F2" stroke-opacity="0.05" stroke-width="4"/>
+  <circle cx="512" cy="1160" r="520" fill="url(#fieldSweep)"/>
+  <circle cx="880" cy="140" r="260" fill="#F5F7F2" fill-opacity="0.04"/>
+</svg>

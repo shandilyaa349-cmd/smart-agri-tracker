@@ -1,0 +1,153 @@
+{
+  "entities": {
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "PII-free public marketplace profile for Farmer-to-World users.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID (immutable)" },
+        "displayName": { "type": "string", "description": "Public display name (max 100 chars)" },
+        "orgName": { "type": "string", "description": "Farm/FPO/buyer org name (max 120 chars)" },
+        "countryCode": { "type": "string", "description": "2-letter ISO country code" },
+        "role": { "type": "string", "description": "Immutable unprivileged marketplace role set at signup" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Owner-only private contact settings and preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" },
+        "preferredLang": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "CropLot": {
+      "title": "CropLot",
+      "description": "Farmer or FPO agricultural produce availability lot.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "cropName": { "type": "string" },
+        "variety": { "type": "string" },
+        "categorySlug": { "type": "string" },
+        "grade": { "type": "string" },
+        "quantityAvailable": { "type": "number" },
+        "unit": { "type": "string" },
+        "pricePerUnit": { "type": "number" },
+        "currencyCode": { "type": "string" },
+        "originCountry": { "type": "string" },
+        "originRegion": { "type": "string" },
+        "harvestDate": { "type": "string" },
+        "packaging": { "type": "string" },
+        "isPublic": { "type": "boolean" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "cropName", "categorySlug", "grade",
+        "quantityAvailable", "unit", "pricePerUnit", "currencyCode",
+        "originCountry", "isPublic", "status", "createdAt", "updatedAt"
+      ]
+    },
+    "BuyerRfq": {
+      "title": "BuyerRfq",
+      "description": "Buyer agricultural purchase requirement (RFQ).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "cropName": { "type": "string" },
+        "categorySlug": { "type": "string" },
+        "gradeRequired": { "type": "string" },
+        "quantity": { "type": "number" },
+        "unit": { "type": "string" },
+        "targetPrice": { "type": "number" },
+        "currencyCode": { "type": "string" },
+        "destinationCountry": { "type": "string" },
+        "description": { "type": "string" },
+        "isPublic": { "type": "boolean" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "cropName", "categorySlug", "gradeRequired",
+        "quantity", "unit", "destinationCountry", "isPublic",
+        "status", "createdAt", "updatedAt"
+      ]
+    },
+    "Quote": {
+      "title": "Quote",
+      "description": "Seller offer against a buyer RFQ (manual negotiation record, no escrow).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "rfqId": { "type": "string" },
+        "rfqOwnerId": { "type": "string" },
+        "quantity": { "type": "number" },
+        "unit": { "type": "string" },
+        "unitPrice": { "type": "number" },
+        "currencyCode": { "type": "string" },
+        "notes": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "rfqId", "rfqOwnerId", "quantity", "unit",
+        "unitPrice", "currencyCode", "status", "createdAt", "updatedAt"
+      ]
+    },
+    "UgcReport": {
+      "title": "UgcReport",
+      "description": "User-generated content safety report for moderation review.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "targetType": { "type": "string" },
+        "targetId": { "type": "string" },
+        "reason": { "type": "string" },
+        "details": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "targetType", "targetId", "reason", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublic" },
+      "description": "PII-free user profile."
+    },
+    "/users_private/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Owner-only contact settings."
+    },
+    "/lots/{lotId}": {
+      "schema": { "$ref": "#/entities/CropLot" },
+      "description": "Farmer/FPO crop availability lots."
+    },
+    "/rfqs/{rfqId}": {
+      "schema": { "$ref": "#/entities/BuyerRfq" },
+      "description": "Buyer purchase requirements."
+    },
+    "/quotes/{quoteId}": {
+      "schema": { "$ref": "#/entities/Quote" },
+      "description": "Negotiated trade quotes (no escrow)."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/UgcReport" },
+      "description": "Play UGC safety moderation reports."
+    }
+  }
+}

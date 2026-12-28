@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /farmer
+Disallow: /buyer
+Disallow: /fpo
+Disallow: /trade
+Disallow: /admin
+Disallow: /settings

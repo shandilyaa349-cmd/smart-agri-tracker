@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Help &amp; Support — Farmer-to-World</title>
+  <meta name="description" content="Help guides for farmers, FPO managers, and buyers on Farmer-to-World, plus abuse reporting, technical help, and accessibility statement.">
+  <meta name="theme-color" content="#135B45">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Farmer-to-World home">
+        <img class="brand-mark" src="assets/brand-mark.svg" alt="" width="36" height="36">
+        <span class="brand-text">
+          <span class="brand-name">Farmer-to-World</span>
+          <span class="brand-tag">Working Title · Pre-Launch</span>
+        </span>
+      </a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation menu">
+        Menu
+      </button>
+      <nav id="primary-nav" class="site-nav" aria-label="Primary navigation">
+        <a href="index.html">Overview</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html" aria-current="page">Support</a>
+        <a href="delete-account.html" class="nav-cta">Delete Account</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <p class="eyebrow">Guidance &amp; Assistance</p>
+        <h1>Help &amp; Support</h1>
+        <p>Practical guides for farmers, FPO managers, buyers, and exporters — plus safety reporting, technical help, and accessibility details.</p>
+        <div class="meta-row">
+          <span>Contact placeholder: <code>[OWNER_SUPPORT_EMAIL]</code></span>
+          <span>Support hours: <code>[OWNER_SUPPORT_HOURS_PLACEHOLDER]</code></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="guides-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow eyebrow-light">Role Guides</p>
+          <h2 id="guides-heading">Getting started by role</h2>
+          <p>Select your marketplace role to review the core workflows and safety reminders.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <span class="card-kicker">Farmer Guide</span>
+            <h3>List crops &amp; work offline</h3>
+            <ul class="check-list">
+              <li>Open <strong>My Crop</strong> to record crop name, decimal quantity, explicit metric unit (such as <code>kg</code> or <code>MT</code>), currency code, and harvest window.</li>
+              <li>Without signal, entries save as <strong>local offline drafts</strong> on your device. Tap Sync when reconnected to publish to the server.</li>
+              <li>Review <strong>Buyers</strong> to inspect matching RFQs and their listed match reasons/limitations before sending a quote.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <span class="card-kicker">Buyer &amp; Exporter Guide</span>
+            <h3>Discover supply &amp; post RFQs</h3>
+            <ul class="check-list">
+              <li>Use <strong>Discover</strong> to filter moderated crop lots and FPO pooled supply.</li>
+              <li>Post a structured purchase requirement under <strong>My Requests</strong> specifying target crop, volume, units, and delivery notes.</li>
+              <li>Compare quote revisions under <strong>Quotes</strong>; accepting creates a manual order status record only — handle contracts, inspection, and payment off-platform.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <span class="card-kicker">FPO Manager Guide</span>
+            <h3>Pool member lots responsibly</h3>
+            <ul class="check-list">
+              <li>Confirm every participating member’s consent before including their crop lot in a pooled offering.</li>
+              <li>Review the quantity <strong>Ledger</strong> after every allocation; transactional guards prevent allocating more than available stock.</li>
+              <li>Track fulfillment notes under <strong>Orders</strong> as manual status records without claiming payment custody.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="safety-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow eyebrow-light">Safety &amp; Moderation</p>
+          <h2 id="safety-heading">Reporting abuse or suspicious listings</h2>
+          <p>Help keep Farmer-to-World strictly agricultural, accurate, and respectful.</p>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <h3>Report inside the app</h3>
+            <ol class="steps">
+              <li>Open the suspicious crop listing, buyer RFQ, or conversation message.</li>
+              <li>Select <strong>Report</strong> and choose the closest reason (fraud, non-agricultural item, fake certification, harassment, spam, or other).</li>
+              <li>Add brief factual details if helpful and submit — the item is queued for moderator review.</li>
+              <li>To stop direct contact immediately, open the user’s profile or thread menu and tap <strong>Block User</strong>.</li>
+            </ol>
+          </article>
+          <article class="card">
+            <h3>Technical help &amp; troubleshooting</h3>
+            <ul class="check-list">
+              <li><strong>API Configuration Notice:</strong> Pre-launch release builds refuse silently connecting to <code>localhost</code>. If you see an API notice, the build has not yet been pointed at a hosted HTTPS backend by the operator.</li>
+              <li><strong>Offline draft stuck pending:</strong> Verify mobile data or Wi-Fi is active, then open <strong>My Crop</strong> and retry sync.</li>
+              <li><strong>Session expired:</strong> Sign in again to rotate your access/refresh token cleanly.</li>
+              <li><strong>Account deletion:</strong> Use Profile → Delete Account in-app or visit <a href="delete-account.html">delete-account.html</a>.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow eyebrow-light">Common Questions</p>
+          <h2 id="faq-heading">Frequently asked questions</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Does Farmer-to-World charge commission or hold escrow payments?</summary>
+            <div class="faq-body">
+              <p>No. Core marketplace features (listing crops, pooling lots, posting RFQs, matching, quoting, and messaging) are free. Farmer-to-World does not provide escrow, payment custody, wallets, or lending. All payments are arranged directly between trading parties outside the platform.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Is Farmer-to-World affiliated with any government agency or export board?</summary>
+            <div class="faq-body">
+              <p>No. Farmer-to-World is an independent software marketplace facilitator and displays no government endorsement badges or statutory certificates. Participants must independently verify any trade licenses or phytosanitary documents required for their corridor.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>How does matching work?</summary>
+            <div class="faq-body">
+              <p>Matching uses deterministic, rule-based checks (crop compatibility, unit alignment, available volume, and dates). Results show both why a match appeared and any known limitations so you can evaluate fit yourself.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Where can I request account or data deletion without installing the app?</summary>
+            <div class="faq-body">
+              <p>Visit our public <a href="delete-account.html">Account Deletion page</a>. It includes both in-app steps and an interactive web deletion request form (which prepares a verifiable draft honestly while the live HTTPS endpoint is pre-launch).</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="accessibility" class="section section-alt" aria-labelledby="a11y-heading">
+      <div class="container">
+        <div class="grid-2">
+          <article class="card">
+            <span class="card-kicker">Accessibility Statement</span>
+            <h2 id="a11y-heading" style="margin: 0 0 10px; font-family: var(--font-display); font-size: 1.45rem;">Designed for legibility and assistive use</h2>
+            <p>We strive to meet WCAG 2.1 Level AA principles across this website and the Farmer-to-World mobile app:</p>
+            <ul class="check-list">
+              <li>Verified AA/AAA text contrast across Forest Green, Mist White, Ink, and deep-gold text tokens</li>
+              <li>Keyboard-accessible navigation, skip-to-content link, and clear focus outlines</li>
+              <li>Minimum 44px touch targets on primary navigation and interactive controls</li>
+              <li>Semantic HTML landmarks, explicit form labels, and non-color status badges</li>
+              <li>Print-friendly styling for Privacy Policy and Terms of Service</li>
+            </ul>
+            <p class="mt-sm">If you encounter an accessibility barrier, please contact <code>[OWNER_SUPPORT_EMAIL]</code> with the page URL and device/browser details.</p>
+          </article>
+          <article class="card">
+            <span class="card-kicker">Support Contact</span>
+            <h2 style="margin: 0 0 10px; font-family: var(--font-display); font-size: 1.45rem;">Operator contact placeholders</h2>
+            <p>The following details must be replaced by the owner before submitting the app for public Google Play release:</p>
+            <ul class="check-list">
+              <li><strong>Support email:</strong> <code>[OWNER_SUPPORT_EMAIL]</code></li>
+              <li><strong>Website (HTTPS):</strong> <code>[OWNER_WEBSITE_HTTPS]</code></li>
+              <li><strong>Phone (optional):</strong> <code>[OWNER_PHONE_OPTIONAL]</code></li>
+              <li><strong>Support hours:</strong> <code>[OWNER_SUPPORT_HOURS_PLACEHOLDER]</code></li>
+            </ul>
+            <div class="btn-row mt-md">
+              <a class="btn btn-primary" href="delete-account.html">Account Deletion</a>
+              <a class="btn btn-secondary" href="privacy.html">Privacy Policy</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="assets/brand-mark-on-dark.svg" alt="" width="34" height="34">
+            <span>Farmer-to-World</span>
+          </div>
+          <p>Working title for an agricultural marketplace facilitator connecting farmers, FPOs, buyers, and exporters.</p>
+          <p>Contact placeholder: <code>[OWNER_SUPPORT_EMAIL]</code></p>
+        </div>
+        <div>
+          <h2>Legal &amp; Safety</h2>
+          <ul class="footer-links">
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="delete-account.html">Delete Account</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Resources</h2>
+          <ul class="footer-links">
+            <li><a href="index.html">Marketplace Overview</a></li>
+            <li><a href="support.html">Help &amp; Support</a></li>
+            <li><a href="support.html#accessibility">Accessibility Statement</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 <code>[OWNER_LEGAL_NAME_OR_ENTITY]</code> · Pre-launch static compliance site</span>
+        <span>Zero tracking cookies · Static HTTPS-ready</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

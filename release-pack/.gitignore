@@ -1,0 +1,10 @@
+# Keep verification logs, SHA256SUMS, and manifest.json tracked in Git.
+# Do NOT commit large compiled binaries (or upload them to Google Drive / GitHub Releases instead).
+*.apk
+*.aab
+*.idsig
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.meta.env

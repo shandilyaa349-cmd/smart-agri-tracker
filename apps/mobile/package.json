@@ -1,0 +1,36 @@
+{
+  "name": "@ftw/mobile",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Farmer-to-World (working title) Android-first Expo React Native marketplace app",
+  "main": "index.ts",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsc -p tsconfig.test.json && node --test dist-test/tests/*.test.js",
+    "config:json": "expo config --json",
+    "prebuild:android": "expo prebuild --platform android --no-install"
+  },
+  "dependencies": {
+    "@ftw/api-client": "file:../../packages/api-client",
+    "@ftw/ui-tokens": "file:../../packages/ui-tokens",
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "expo": "57.0.34",
+    "expo-build-properties": "~57.0.24",
+    "expo-constants": "~57.0.25",
+    "expo-secure-store": "~57.0.4",
+    "expo-splash-screen": "~57.0.12",
+    "expo-status-bar": "~57.0.1",
+    "react": "19.2.3",
+    "react-native": "0.86.3",
+    "react-native-safe-area-context": "~5.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "~19.2.14",
+    "babel-preset-expo": "~57.0.17",
+    "typescript": "5.9.3"
+  }
+}

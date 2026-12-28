@@ -1,0 +1,18 @@
+{
+  "name": "Farmer-to-World Marketplace",
+  "short_name": "Farmer-to-World",
+  "description": "Connect farmers, FPOs, and buyers with crop lots, RFQs, quotes, and free trade tools.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5F7F2",
+  "theme_color": "#135B45",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

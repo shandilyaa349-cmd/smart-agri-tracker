@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Farmer-to-World Play Store Icon Master (1024x1024, RGB no alpha)</title>
+  <defs>
+    <radialGradient id="iconGlow" cx="35%" cy="22%" r="85%">
+      <stop offset="0%" stop-color="#1B7559"/>
+      <stop offset="55%" stop-color="#135B45"/>
+      <stop offset="100%" stop-color="#0D3E2F"/>
+    </radialGradient>
+    <linearGradient id="iconSweep" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D5A03A" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#D5A03A" stop-opacity="0.02"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#072219" flood-opacity="0.38"/>
+    </filter>
+  </defs>
+  <!-- Full-bleed square (Google Play applies rounded corners itself) -->
+  <rect width="1024" height="1024" fill="url(#iconGlow)"/>
+  <circle cx="512" cy="1160" r="640" fill="none" stroke="#F5F7F2" stroke-opacity="0.06" stroke-width="4"/>
+  <circle cx="512" cy="1160" r="520" fill="url(#iconSweep)"/>
+  <circle cx="880" cy="140" r="260" fill="#F5F7F2" fill-opacity="0.045"/>
+  <!-- Centered emblem -->
+  <g transform="translate(512,512) scale(1.62) translate(-256,-256)" filter="url(#softShadow)">
+    <circle cx="256" cy="256" r="194" fill="none" stroke="#F5F7F2" stroke-width="26"/>
+    <g fill="none" stroke="#F5F7F2" stroke-width="18" stroke-linecap="round">
+      <path d="M168 92 C122 186, 122 326, 168 420" opacity="0.32"/>
+      <path d="M344 92 C390 186, 390 326, 344 420" opacity="0.32"/>
+      <path d="M84 316 Q256 268 428 316" stroke="#D5A03A" stroke-width="21"/>
+      <path d="M98 188 Q256 232 414 188" opacity="0.24"/>
+    </g>
+    <path d="M256 416 C256 346, 256 292, 256 218" fill="none" stroke="#F5F7F2" stroke-width="26" stroke-linecap="round"/>
+    <path d="M250 326 C180 322, 128 272, 128 198 C196 196, 246 244, 252 314 Z" fill="#F5F7F2"/>
+    <path d="M262 326 C332 322, 384 272, 384 198 C316 196, 266 244, 260 314 Z" fill="#F5F7F2"/>
+    <path d="M256 108 C294 148, 304 196, 256 238 C208 196, 218 148, 256 108 Z" fill="#D5A03A"/>
+    <path d="M244 306 C214 272, 184 244, 158 224" fill="none" stroke="#135B45" stroke-width="10" stroke-linecap="round"/>
+    <path d="M268 306 C298 272, 328 244, 354 224" fill="none" stroke="#135B45" stroke-width="10" stroke-linecap="round"/>
+    <path d="M256 220 L256 146" fill="none" stroke="#135B45" stroke-width="9" stroke-linecap="round" opacity="0.72"/>
+  </g>
+</svg>

@@ -1,0 +1,11 @@
+.git/
+.env*
+node_modules/
+src/
+vite.config.js
+package-lock.json
+index.html
+__pycache__/
+*.map
+*.d.ts
+*.tsbuildinfo

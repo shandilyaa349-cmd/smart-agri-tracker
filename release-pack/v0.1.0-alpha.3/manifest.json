@@ -1,0 +1,130 @@
+{
+  "release_version": "v0.1.0-alpha.3",
+  "supersedes": "v0.1.0-alpha.2 and v0.1.0-alpha.1 (both kept intact for audit history)",
+  "includes_changes": [
+    "MOB-001 (#52/#54): @ftw/api-client schema alignment fixes",
+    "Stage 2/3 mobile screens (#68/#69): EN/HI/MR/AR i18n switcher persisted in AsyncStorage (ftw.ui.locale.v1), Forgot/Reset Password modal, deterministic Trade Tools (Landed-Cost Estimator, Compliance Checklist, text-only Assisted Crop Draft), Notifications & Disputes screen, FPO Collections & Grading summary, and Stage 3 @ftw/api-client methods (documents/upload, org invites, TOTP MFA, saved searches, integration-status)"
+  ],
+  "app_name": "Farmer-to-World",
+  "app_name_note": "Working title pending owner approval",
+  "package_name": "com.farmertoworld.marketplace",
+  "package_name_note": "Placeholder package ID pending owner approval",
+  "version_name": "0.1.0",
+  "version_code": 1,
+  "version_note": "Manifest versionCode/versionName remain 1/0.1.0 (unbumped; fresh Stage 2/3 Hermes JS bundle rebuilt on top of prebuilt android/)",
+  "built_at_utc": "2026-12-28T08:44:13Z",
+  "base_git_commit_sha": "f19c1de4ad0107e74589c3050e7987f9f3c2e7bd",
+  "git_state": "dirty (working tree includes Phase 1 + Phase 2 + Stage 3 + MOB-001 prior to final commit)",
+  "environment": {
+    "java": "OpenJDK 21.0.13.0.3",
+    "node": "22.23.5",
+    "gradle": "9.3.1",
+    "agp": "8.12.0",
+    "kotlin": "2.1.20",
+    "expo": "57.0.34",
+    "react_native": "0.86.3",
+    "compile_sdk": 36,
+    "target_sdk": 36,
+    "min_sdk": 24,
+    "build_tools": "36.0.0",
+    "ndk_version": "28.2.13676358",
+    "cmake_version": "3.22.1",
+    "bundletool_version": "1.18.3",
+    "use_legacy_packaging": false,
+    "hermes_enabled": true,
+    "new_arch_enabled": true,
+    "api_base_url_at_build_time": ""
+  },
+  "signing": {
+    "key_type": "LOCAL_TEST_KEY_NOT_FOR_PLAY_STORE",
+    "keystore_location": "/home/antigravity/.android/ftw-local-test-upload.keystore (outside repo, chmod 600)",
+    "alias": "ftw-local-test-upload",
+    "cert_dn": "CN=Farmer-to-World LOCAL TEST ONLY, OU=Local Dev Build, O=NOT FOR PLAY STORE, L=Local, ST=NA, C=IN",
+    "cert_sha256": "EB:79:C4:DF:98:13:6D:1E:FA:5A:6E:A5:33:EB:20:3E:E7:96:3B:0F:65:DA:92:76:74:47:6A:F1:8E:15:7A:3B",
+    "cert_sha1": "D0:E7:58:80:62:DB:B4:46:A5:E1:D1:21:3B:8D:DE:8C:5A:4F:6B:A9",
+    "warning": "NOT FOR GOOGLE PLAY STORE UPLOAD. Owner must generate and securely back up their own production upload keystore offline or in GitHub Secrets."
+  },
+  "artifacts": [
+    {
+      "filename": "farmer-to-world-v0.1.0-alpha.3-test.apk",
+      "type": "Standalone JS-bundled release test APK (no Metro required; includes MOB-001 + #68 Stage 2/3 screens)",
+      "size_bytes": 69439202,
+      "sha256": "08e697a1dc6b418f47289a901c2d064b985126268f6f9d15351012d49d40ecb6",
+      "embedded_js_bundle": "assets/index.android.bundle (1,392,300 bytes, Hermes bytecode magic c61fbc03c103191f)",
+      "apksigner_v2_verified": true,
+      "git_tracked": false,
+      "git_reason": "Excluded via release-pack/.gitignore (large binary; upload to private Drive or GitHub Release)"
+    },
+    {
+      "filename": "farmer-to-world-v0.1.0-alpha.3-local-test-signed.aab",
+      "type": "Signed release Android App Bundle (LOCAL TEST KEY ONLY; includes MOB-001 + #68 Stage 2/3 screens)",
+      "size_bytes": 47702278,
+      "sha256": "b1a681847e6c9b18e6365af39d887ed71eda92dde4baf973333b8da351123124",
+      "embedded_js_bundle": "base/assets/index.android.bundle (1,392,300 bytes, Hermes bytecode magic c61fbc03c103191f)",
+      "bundletool_validate": "PASS",
+      "bundle_page_alignment": "PAGE_ALIGNMENT_16K",
+      "jarsigner_verified": true,
+      "git_tracked": false,
+      "git_reason": "Excluded via release-pack/.gitignore (large binary; upload to private Drive or GitHub Release)"
+    }
+  ],
+  "bundle_stage3_markers_verified_both_apk_and_aab": [
+    "destination_country",
+    "fresh-fruits",
+    "grains-rice",
+    "ftw.ui.locale.v1",
+    "local_dev_no_smtp",
+    "/api/v1/auth/mfa/setup",
+    "/api/v1/saved-searches",
+    "/api/v1/organizations/invites/mine",
+    "/api/v1/documents/upload",
+    "/api/v1/integration-status",
+    "/api/v1/ai/crop-draft",
+    "/api/v1/ai/landed-cost",
+    "/api/v1/ai/compliance-checklist",
+    "TradeTools",
+    "Forgot / Reset",
+    "Collections"
+  ],
+  "abis": ["arm64-v8a", "armeabi-v7a", "x86", "x86_64"],
+  "page_size_16kb_verification": {
+    "zipalign_p16_v4": "PASS (60/60 uncompressed .so entries aligned)",
+    "elf_pt_load_and_gnu_relro_64bit": "PASS (30/30 across arm64-v8a [15] and x86_64 [15]; all min_LOAD_align=0x4000 in both APK and AAB)",
+    "aab_bundle_config_alignment": "PAGE_ALIGNMENT_16K",
+    "emulator_16kb_runtime_test": "NOT RUN (no Android 15/16 16 KB emulator or physical device in this VM; use scripts/android/run-device-smoke.sh)"
+  },
+  "merged_permissions": [
+    "android.permission.ACCESS_NETWORK_STATE",
+    "android.permission.INTERNET",
+    "android.permission.VIBRATE",
+    "android.permission.USE_BIOMETRIC",
+    "android.permission.USE_FINGERPRINT",
+    "com.farmertoworld.marketplace.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+  ],
+  "drive_ready_contents": {
+    "store_assets": "store-assets/ (*.png + store-listing.md)",
+    "policies": "policies/ (verbatim copy of apps/web/public/policy/*)",
+    "docs": "docs/ (PLAY_STORE_CHECKLIST.md, PLAY_CONSOLE_SETUP.md, DATA_SAFETY_WORKSHEET.md, RELEASE_NOTES.md, PRODUCTION_READINESS.md, RELEASE_TEST_REPORT.md, REVIEWER_INSTRUCTIONS.md, DRIVE_RELEASE_PACK_GUIDE.md)",
+    "secrets_in_pack": "NONE (verified via find scan)"
+  },
+  "verification_logs": [
+    "logs/gradle-assembleRelease.log",
+    "logs/gradle-bundleRelease.log",
+    "logs/verify-apk-16kb.log",
+    "logs/verify-aab.log",
+    "logs/aapt2-badging.log",
+    "logs/apksigner-verify.log",
+    "logs/bundle-stage3-check.log",
+    "SHA256SUMS"
+  ],
+  "status_notes": {
+    "local_test_apk_alpha3": "BUILT & VERIFIED (includes MOB-001 + #68 Stage 2/3 screens)",
+    "local_test_aab_alpha3": "BUILT & VERIFIED (LOCAL TEST KEY ONLY; includes MOB-001 + #68 Stage 2/3 screens)",
+    "prior_packs_alpha1_alpha2": "INTACT (SHA256SUMS OK)",
+    "owner_play_upload_key": "BLOCKED (owner must generate)",
+    "live_api_url_configured": "NOT SET (shows honest API Configuration Notice on launch until owner hosts HTTPS API)",
+    "physical_device_and_emulator_smoke_test": "NOT RUN (script ready at scripts/android/run-device-smoke.sh)",
+    "google_drive_upload": "READY FOR OWNER UPLOAD (gdrive plugin not connected in this VM)",
+    "play_console_submission": "NOT RUN"
+  }
+}

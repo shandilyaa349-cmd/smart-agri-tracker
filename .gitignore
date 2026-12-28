@@ -1,0 +1,65 @@
+# Secrets, local env, signing material (NEVER commit)
+.env
+.env.local
+.env.development
+.env.staging
+.env.production
+.env.*.local
+*.env
+!.env.example
+!*.env.example
+!env.*.example
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.p8
+*.mobileprovision
+*.pem
+*.key
+
+# Binaries & release artifacts (upload to private Google Drive instead)
+*.apk
+*.aab
+*.idsig
+*.ipa
+
+# Dependencies & build outputs
+node_modules/
+.next/
+out/
+dist/
+dist-test/
+.expo/
+.turbo/
+apps/mobile/android/build/
+apps/mobile/android/app/build/
+apps/mobile/android/.gradle/
+apps/mobile/android/.cxx/
+apps/mobile/android/local.properties
+apps/mobile/android/app/debug.keystore
+apps/cloud-web/dist/
+apps/cloud-web/node_modules/
+
+# Python / backend local runtime
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+backend/var/
+
+# OS / editor / scratch
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+yarn-error.log*
+*.tsbuildinfo
+coverage/
+playwright-report/
+test-results/

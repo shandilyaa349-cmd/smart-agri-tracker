@@ -1,0 +1,420 @@
+{
+  "run_id": "446470",
+  "api_url": "http://127.0.0.1:8000",
+  "web_url": "http://127.0.0.1:3000",
+  "passed": 9,
+  "failed": 0,
+  "screenshots": [
+    "home-desktop.png",
+    "delete-account.png",
+    "catalog-search.png",
+    "home-rtl-ar.png",
+    "home-mobile-390.png",
+    "farmer-dashboard.png",
+    "fpo-pooling.png",
+    "buyer-rfq-quotes.png",
+    "trade-workspace.png",
+    "intelligence-landed-cost.png",
+    "admin-moderation.png",
+    "document-vault.png",
+    "settings-mfa-invites.png",
+    "admin-integration-status.png"
+  ],
+  "results": [
+    {
+      "name": "public_marketplace_responsive_rtl",
+      "status": "PASS",
+      "duration_s": 27.61,
+      "details": {
+        "routes_checked": 13,
+        "overflow_checks": [
+          {
+            "viewport": "390x844",
+            "route": "/",
+            "scrollWidth": 390,
+            "innerWidth": 390,
+            "overflow": 0,
+            "headerOverflow": 0,
+            "clippedControls": [],
+            "ok": true
+          },
+          {
+            "viewport": "390x844",
+            "route": "/catalog",
+            "scrollWidth": 390,
+            "innerWidth": 390,
+            "overflow": 0,
+            "headerOverflow": 0,
+            "clippedControls": [],
+            "ok": true
+          },
+          {
+            "viewport": "390x844",
+            "route": "/demands",
+            "scrollWidth": 390,
+            "innerWidth": 390,
+            "overflow": 0,
+            "headerOverflow": 0,
+            "clippedControls": [],
+            "ok": true
+          },
+          {
+            "viewport": "390x844",
+            "route": "/suppliers",
+            "scrollWidth": 390,
+            "innerWidth": 390,
+            "overflow": 0,
+            "headerOverflow": 0,
+            "clippedControls": [],
+            "ok": true
+          },
+          {
+            "viewport": "390x844",
+            "route": "/lanes/in-ae",
+            "scrollWidth": 390,
+            "innerWidth": 390,
+            "overflow": 0,
+            "headerOverflow": 0,
+            "clippedControls": [],
+            "ok": true
+          },
+          {
+            "viewport": "390x844",
+            "route": "/delete-account",
+            "scrollWidth": 390,
+            "innerWidth": 390,
+            "overflow": 0,
+            "headerOverflow": 0,
+            "clippedControls": [],
+            "ok": true
+          },
+          {
+            "viewport": "390x844",
+            "route": "/intelligence",
+            "scrollWidth": 390,
+            "innerWidth": 390,
+            "overflow": 0,
+            "headerOverflow": 0,
+            "clippedControls": [],
+            "ok": true
+          },
+          {
+            "viewport": "360x800",
+            "route": "/",
+            "scrollWidth": 360,
+            "innerWidth": 360,
+            "overflow": 0,
+            "headerOverflow": 0,
+            "clippedControls": [],
+            "ok": true
+          },
+          {
+            "viewport": "360x800",
+            "route": "/catalog",
+            "scrollWidth": 360,
+            "innerWidth": 360,
+            "overflow": 0,
+            "headerOverflow": 0,
+            "clippedControls": [],
+            "ok": true
+          },
+          {
+            "viewport": "360x800",
+            "route": "/demands",
+            "scrollWidth": 360,
+            "innerWidth": 360,
+            "overflow": 0,
+            "headerOverflow": 0,
+            "clippedControls": [],
+            "ok": true
+          },
+          {
+            "viewport": "360x800",
+            "route": "/suppliers",
+            "scrollWidth": 360,
+            "innerWidth": 360,
+            "overflow": 0,
+            "headerOverflow": 0,
+            "clippedControls": [],
+            "ok": true
+          },
+          {
+            "viewport": "360x800",
+            "route": "/lanes/in-ae",
+            "scrollWidth": 360,
+            "innerWidth": 360,
+            "overflow": 0,
+            "headerOverflow": 0,
+            "clippedControls": [],
+            "ok": true
+          },
+          {
+            "viewport": "360x800",
+            "route": "/delete-account",
+            "scrollWidth": 360,
+            "innerWidth": 360,
+            "overflow": 0,
+            "headerOverflow": 0,
+            "clippedControls": [],
+            "ok": true
+          },
+          {
+            "viewport": "360x800",
+            "route": "/intelligence",
+            "scrollWidth": 360,
+            "innerWidth": 360,
+            "overflow": 0,
+            "headerOverflow": 0,
+            "clippedControls": [],
+            "ok": true
+          }
+        ],
+        "listing_detail_checked": "/listings/5f3ecd5d-fbf8-4a48-84bf-a4a2271d7a3d",
+        "rtl_dir_verified": "rtl"
+      },
+      "error": null,
+      "diagnostics": {
+        "page_errors": [],
+        "console_errors": [
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+          "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID"
+        ],
+        "bad_responses": []
+      }
+    },
+    {
+      "name": "auth_flows",
+      "status": "PASS",
+      "duration_s": 10.94,
+      "details": {
+        "registered_email": "e2e.farmer.446470@example.com",
+        "password_reset_verified": true
+      },
+      "error": null,
+      "diagnostics": {
+        "page_errors": [],
+        "console_errors": [
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID"
+        ],
+        "bad_responses": []
+      }
+    },
+    {
+      "name": "farmer_journey",
+      "status": "PASS",
+      "duration_s": 12.05,
+      "details": {
+        "farm_name": "E2E Jalgaon Plot 446470",
+        "lot_variety": "G9-E2E-446470",
+        "mobile_390_overflow": {
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "overflow": 0,
+          "headerOverflow": 0,
+          "clippedControls": [],
+          "ok": true
+        }
+      },
+      "error": null,
+      "diagnostics": {
+        "page_errors": [],
+        "console_errors": [
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID"
+        ],
+        "bad_responses": []
+      }
+    },
+    {
+      "name": "fpo_journey",
+      "status": "PASS",
+      "duration_s": 5.78,
+      "details": {
+        "pooled_20mt_verified": true,
+        "mobile_390_overflow": {
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "overflow": 0,
+          "headerOverflow": 0,
+          "clippedControls": [],
+          "ok": true
+        }
+      },
+      "error": null,
+      "diagnostics": {
+        "page_errors": [],
+        "console_errors": [
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID"
+        ],
+        "bad_responses": []
+      }
+    },
+    {
+      "name": "buyer_journey",
+      "status": "PASS",
+      "duration_s": 11.18,
+      "details": {
+        "rfq_title": "E2E 10 MT G9 Banana 446470",
+        "rfq_id": "1668d5c5-8d47-4b8c-b2ef-973687538a26",
+        "accepted_quote_via_ui": true,
+        "mobile_390_overflow": {
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "overflow": 0,
+          "headerOverflow": 0,
+          "clippedControls": [],
+          "ok": true
+        }
+      },
+      "error": null,
+      "diagnostics": {
+        "page_errors": [],
+        "console_errors": [
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID"
+        ],
+        "bad_responses": []
+      }
+    },
+    {
+      "name": "shared_trade_journey",
+      "status": "PASS",
+      "duration_s": 9.53,
+      "details": {
+        "message_sent": true,
+        "milestone_saved": true,
+        "dispute_saved": true
+      },
+      "error": null,
+      "diagnostics": {
+        "page_errors": [],
+        "console_errors": [
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID"
+        ],
+        "bad_responses": []
+      }
+    },
+    {
+      "name": "intelligence_journey",
+      "status": "PASS",
+      "duration_s": 7.8,
+      "details": {
+        "no_paid_ai_verified": true,
+        "human_review_verified": true,
+        "mobile_390_overflow": {
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "overflow": 0,
+          "headerOverflow": 0,
+          "clippedControls": [],
+          "ok": true
+        }
+      },
+      "error": null,
+      "diagnostics": {
+        "page_errors": [],
+        "console_errors": [
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID"
+        ],
+        "bad_responses": []
+      }
+    },
+    {
+      "name": "admin_moderation_journey",
+      "status": "PASS",
+      "duration_s": 5.78,
+      "details": {
+        "source_registry_verified": true,
+        "audit_logs_verified": true,
+        "mobile_390_overflow": {
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "overflow": 0,
+          "headerOverflow": 0,
+          "clippedControls": [],
+          "ok": true
+        }
+      },
+      "error": null,
+      "diagnostics": {
+        "page_errors": [],
+        "console_errors": [
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID"
+        ],
+        "bad_responses": []
+      }
+    },
+    {
+      "name": "stage3_features_journey",
+      "status": "PASS",
+      "duration_s": 38.53,
+      "details": {
+        "categories_verified": true,
+        "supplier_storefront": "/suppliers/fa8762c3-5497-466b-a172-d5e8f1ae8a22",
+        "partners_390_overflow": {
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "overflow": 0,
+          "headerOverflow": 0,
+          "clippedControls": [],
+          "ok": true
+        },
+        "saved_search_persisted": "E2E G9 Alert 446470",
+        "document_uploaded_png": true,
+        "fpo_invite_processed": true,
+        "mfa_setup_verify_disable": true,
+        "admin_integration_status_verified": true
+      },
+      "error": null,
+      "diagnostics": {
+        "page_errors": [],
+        "console_errors": [
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+          "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+          "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID"
+        ],
+        "bad_responses": []
+      }
+    }
+  ]
+}

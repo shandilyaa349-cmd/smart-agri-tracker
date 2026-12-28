@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Delete Account &amp; Data — Farmer-to-World</title>
+  <meta name="description" content="Public instructions and web deletion request form for deleting your Farmer-to-World account and associated personal data.">
+  <meta name="theme-color" content="#135B45">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Farmer-to-World home">
+        <img class="brand-mark" src="assets/brand-mark.svg" alt="" width="36" height="36">
+        <span class="brand-text">
+          <span class="brand-name">Farmer-to-World</span>
+          <span class="brand-tag">Working Title · Pre-Launch</span>
+        </span>
+      </a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation menu">
+        Menu
+      </button>
+      <nav id="primary-nav" class="site-nav" aria-label="Primary navigation">
+        <a href="index.html">Overview</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+        <a href="delete-account.html" class="nav-cta" aria-current="page">Delete Account</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <p class="eyebrow">Google Play Account Deletion Resource</p>
+        <h1>Delete Your Account &amp; Data</h1>
+        <p>Follow the in-app steps below or use this public web request form to initiate full account deletion or partial data removal without reinstalling the app.</p>
+        <div class="meta-row">
+          <span>App name: Farmer-to-World (working title)</span>
+          <span>Target timeline: Access revoked immediately; primary removal within 30 days</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container doc-layout">
+      <aside class="doc-toc" aria-label="Table of contents">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#in-app-steps">1. Delete inside the app</a></li>
+          <li><a href="#web-request">2. Web deletion request form</a></li>
+          <li><a href="#deleted-vs-retained">3. What is deleted vs retained</a></li>
+          <li><a href="#timeline">4. Expected timeline</a></li>
+          <li><a href="#local-drafts">5. Local offline drafts</a></li>
+        </ul>
+      </aside>
+
+      <article class="prose prose-wide">
+        <h2 id="in-app-steps">1. Fastest option: delete inside the Farmer-to-World app</h2>
+        <p>If you can still sign in on your Android device, deleting inside the app triggers the authenticated account-deletion endpoint (<code>DELETE /api/v1/auth/account</code>) directly:</p>
+        <ol class="steps">
+          <li>Open the <strong>Farmer-to-World</strong> app and sign in to the account you want to remove.</li>
+          <li>Open the <strong>Profile</strong> tab in the bottom navigation bar.</li>
+          <li>Scroll to the <strong>Account</strong> section and tap <strong>Delete Account</strong>.</li>
+          <li>Review the summary of what will be deleted or anonymized and confirm permanent deletion.</li>
+          <li>Your active session and refresh tokens are revoked immediately and you are signed out.</li>
+        </ol>
+
+        <h2 id="web-request">2. Public web deletion request form (no app required)</h2>
+        <p>If you uninstalled the app or cannot sign in, use this form to submit or prepare an account or partial-data deletion request.</p>
+
+        <div id="endpoint-mode-notice" class="callout callout-warn" role="status">
+          <p class="callout-title">Checking submission endpoint status…</p>
+          <p>Pre-launch configuration: no live HTTPS deletion endpoint is connected yet. Enable JavaScript to generate a verifiable deletion request draft.</p>
+        </div>
+
+        <form id="deletion-request-form" class="form-card" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="account-email">Account email address</label>
+            <input id="account-email" name="account_email" class="form-input" type="email" autocomplete="email" required aria-invalid="false" aria-describedby="account-email-hint account-email-error" placeholder="you@example.com">
+            <span id="account-email-hint" class="form-hint">Enter the exact email used to register your Farmer-to-World account. We never delete an account without verifying ownership.</span>
+            <p id="account-email-error" class="field-error" role="alert" hidden></p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="account-role">Primary account role</label>
+            <select id="account-role" name="account_role" class="form-select" required aria-invalid="false" aria-describedby="account-role-error">
+              <option value="">Select your role…</option>
+              <option value="farmer">Farmer</option>
+              <option value="fpo_manager">FPO Manager</option>
+              <option value="buyer">Buyer</option>
+              <option value="exporter">Exporter</option>
+              <option value="unsure">Not sure / multiple roles</option>
+            </select>
+            <p id="account-role-error" class="field-error" role="alert" hidden></p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="request-scope">Request type</label>
+            <select id="request-scope" name="request_scope" class="form-select">
+              <option value="full_account_deletion">Delete my entire account and eligible personal data</option>
+              <option value="partial_data_deletion">Keep my account active, delete specific optional data</option>
+            </select>
+            <span class="form-hint">Partial deletion lets you request removal of optional listing notes, unused photos, or specific profile fields without closing the account.</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="deletion-reason">Optional details (do not enter passwords or payment info)</label>
+            <textarea id="deletion-reason" name="deletion_reason" class="form-textarea" maxlength="1000" placeholder="Optional: specify particular listings/data for partial deletion, or your reason for leaving."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="checkbox-row" for="confirm-understanding">
+              <input id="confirm-understanding" name="confirm_understanding" type="checkbox" required aria-invalid="false" aria-describedby="confirm-understanding-error">
+              <span>I understand that permanent account deletion revokes access immediately, removes active listings, and requires ownership verification before processing.</span>
+            </label>
+            <p id="confirm-understanding-error" class="field-error" role="alert" hidden></p>
+          </div>
+
+          <div class="btn-row">
+            <button id="submit-deletion-btn" type="submit" class="btn btn-primary">Prepare / Submit Deletion Request</button>
+            <button type="reset" class="btn btn-secondary">Clear Form</button>
+          </div>
+        </form>
+
+        <div id="deletion-status-panel" class="status-panel" tabindex="-1" role="region" aria-live="polite" aria-labelledby="deletion-status-title" hidden>
+          <span id="deletion-status-badge" class="status-tag">Status</span>
+          <h3 id="deletion-status-title" style="margin: 6px 0 8px;">Status heading</h3>
+          <p id="deletion-status-message" class="mb-0"></p>
+          <div id="deletion-preview-wrap" class="mt-md" hidden>
+            <label class="form-label" for="deletion-preview-text">Verifiable deletion request record</label>
+            <pre id="deletion-preview-text"></pre>
+            <div class="btn-row mt-sm">
+              <button id="copy-request-btn" type="button" class="btn btn-secondary">Copy Request Text</button>
+              <button id="download-request-btn" type="button" class="btn btn-secondary">Download (.txt)</button>
+              <a id="mailto-request-link" class="btn btn-primary" href="mailto:">Open Email Draft</a>
+            </div>
+          </div>
+        </div>
+
+        <h2 id="deleted-vs-retained">3. What is deleted vs what may be retained</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Data type</th>
+                <th scope="col">Action on account deletion</th>
+                <th scope="col">Reason / notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Authentication credentials &amp; refresh tokens</td>
+                <td><strong>Deleted / revoked immediately</strong></td>
+                <td>Prevents any further sign-in or token refresh.</td>
+              </tr>
+              <tr>
+                <td>Personal profile (name, email, login identity)</td>
+                <td><strong>Deleted or anonymized</strong></td>
+                <td>Replaced with non-identifying tombstone placeholders if foreign-key references are required for counterparty records.</td>
+              </tr>
+              <tr>
+                <td>Active crop listings &amp; unpublished buyer RFQs</td>
+                <td><strong>De-listed / removed from public search</strong></td>
+                <td>No longer visible in marketplace discovery.</td>
+              </tr>
+              <tr>
+                <td>Optional listing photo references &amp; document metadata</td>
+                <td><strong>Removed (unless subject to legal/abuse hold)</strong></td>
+                <td>No further display or processing.</td>
+              </tr>
+              <tr>
+                <td>Private messages, quotes &amp; manual order status records</td>
+                <td><strong>User identity anonymized; minimal record may be retained</strong></td>
+                <td>Preserves counterparty trade record continuity, auditability, and dispute evidence without exposing active credentials.</td>
+              </tr>
+              <tr>
+                <td>UGC moderation, abuse reports &amp; block logs</td>
+                <td><strong>Minimal record may be retained</strong></td>
+                <td>Required for platform safety, preventing repeat fraud/abuse, and responding to lawful requests.</td>
+              </tr>
+              <tr>
+                <td>Security &amp; server error logs</td>
+                <td><strong>Automatically rotated out</strong></td>
+                <td>Kept only for short operational security retention window (<code>[OWNER_LOG_RETENTION_DAYS]</code>).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="timeline">4. Expected deletion timeline</h2>
+        <ul>
+          <li><strong>In-app deletion:</strong> Login revocation, token invalidation, and profile anonymization/de-listing happen immediately when confirmed inside the app.</li>
+          <li><strong>Verified web/email deletion request:</strong> Once the owner connects a live support mailbox or HTTPS endpoint and confirms your ownership, active access is revoked promptly and primary database deletion/anonymization is targeted within <strong>30 calendar days</strong>.</li>
+          <li><strong>Encrypted backups:</strong> Residual copies in encrypted database backups cannot be surgically edited individually and are overwritten automatically as backups expire (<code>[OWNER_BACKUP_RETENTION_DAYS]</code>).</li>
+        </ul>
+
+        <h2 id="local-drafts">5. Clearing local offline drafts</h2>
+        <p>
+          Unpublished crop lot drafts saved offline reside solely on your Android device (in local app storage). Deleting your server account does not remotely wipe an uninstalled or offline phone. To remove local drafts immediately, clear Farmer-to-World app storage in Android Settings or uninstall the app.
+        </p>
+
+        <div class="callout">
+          <p class="callout-title">Owner contact placeholder</p>
+          <p>For manual verification or assistance before the automated web endpoint is hosted, contact <code>[OWNER_SUPPORT_EMAIL]</code> (replace placeholder before publishing this URL in Google Play Console).</p>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="assets/brand-mark-on-dark.svg" alt="" width="34" height="34">
+            <span>Farmer-to-World</span>
+          </div>
+          <p>Working title for an agricultural marketplace facilitator connecting farmers, FPOs, buyers, and exporters.</p>
+          <p>Contact placeholder: <code>[OWNER_SUPPORT_EMAIL]</code></p>
+        </div>
+        <div>
+          <h2>Legal &amp; Safety</h2>
+          <ul class="footer-links">
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="delete-account.html">Delete Account</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Resources</h2>
+          <ul class="footer-links">
+            <li><a href="index.html">Marketplace Overview</a></li>
+            <li><a href="support.html">Help &amp; Support</a></li>
+            <li><a href="support.html#accessibility">Accessibility Statement</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 <code>[OWNER_LEGAL_NAME_OR_ENTITY]</code> · Pre-launch static compliance site</span>
+        <span>Zero tracking cookies · Static HTTPS-ready</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
